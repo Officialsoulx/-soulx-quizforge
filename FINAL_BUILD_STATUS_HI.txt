@@ -1,0 +1,47 @@
+SOULX CHATTERBOX — FINAL SOURCE REBUILD / HONEST TEST REPORT
+
+Is package ko GitHub Pages repository ke root me deploy karne ke liye banaya gaya hai.
+Existing index.html, assets, Firebase rules, Functions, service worker aur project documentation ko preserve kiya gaya hai.
+
+Is rebuild me kiye gaye source fixes:
+1. Intro video retry path ./SOULX_INTRO.mp4 se ./assets/SOULX_INTRO.mp4 kiya gaya. GitHub Pages repository subpath /Chatting-/ ke saath relative path compatible hai.
+2. Intro video source cache version bump kiya gaya.
+3. Profile screen ka bada admin card hide kiya gaya; footer ka discreet admin entry point rakha gaya.
+4. Purane client-side placeholder admin PIN check ko secure callable verification route par bheja gaya.
+5. Admin verification Firebase Callable Function verifySoulxAdmin se hoti hai; BASS@0987 ko HTML me hardcode NA karein.
+6. Existing Firebase Functions, RTDB rules, app source, intro media aur deployment docs preserve hain.
+
+IMPORTANT — LIVE WORKING STATUS:
+- Source-level checks deployment ka substitute nahi hain.
+- Google OAuth ke liye Firebase Console me Google provider + authorized domain officialsoulx.github.io enable hona chahiye.
+- Email/password provider Firebase Console me enable hona chahiye.
+- Phone login ke liye Phone provider, reCAPTCHA, SMS quota/billing/region settings aur test number configuration sahi honi chahiye.
+- Password reset Firebase Auth sendPasswordResetEmail se hota hai; Firebase email templates/action URL settings verify karein.
+- Admin access ke liye SOULX_ADMIN_ACCESS_CODE secret = user-provided code aur SOULX_ADMIN_UID = owner Firebase UID configure karein. Sirf code jaanne se admin nahi ban sakta; owner UID allowlist zaroori hai.
+- Legacy directory repair Cloud Function tabhi chalega jab Functions deploy ho aur owner account verified admin ho.
+- Realtime Database rules deploy karna zaroori hai. Existing data ka backup lekar hi rules deploy karein.
+- Is environment se live Firebase project par deployment ya two-device end-to-end tests nahi kiye gaye. Isliye Google/Phone/Email, group membership, friends, notifications, admin replies, uploads, calls ko 100% live-working certify nahi kiya ja raha.
+
+DEPLOY:
+1. ZIP extract karein; is folder ke andar ki files GitHub repository Chatting- ke root me upload/replace karein. Folder ko nested folder ke roop me upload na karein.
+2. Firebase Console > Authentication > Sign-in method: Google, Email/Password, Phone enable karein.
+3. Authentication > Settings > Authorized domains me officialsoulx.github.io add karein.
+4. Firebase Realtime Database ka backup lein.
+5. Terminal:
+   firebase login
+   firebase use soulx-c8ea1
+   firebase functions:secrets:set SOULX_ADMIN_ACCESS_CODE
+   firebase functions:secrets:set SOULX_ADMIN_UID
+   (first prompt par BASS@0987; second prompt par owner UID)
+   cd functions && npm install && cd ..
+   firebase deploy --only functions,database
+6. GitHub Pages deployment complete hone ke baad browser me hard refresh karein. Service worker purani files cache kar sakta hai; zarurat pade to browser site data/cache clear karke reload karein.
+
+POST-DEPLOY TEST MATRIX:
+- New Google account: sign-in -> profile creation -> sign-out -> sign-in.
+- Email account: register -> sign-out -> sign-in -> password reset email.
+- Phone account: +91 number -> reCAPTCHA -> OTP -> profile creation.
+- Two accounts: directory search -> friend request -> accept -> personal chat.
+- Two accounts: group/community create -> invite/join -> message visibility.
+- Admin owner UID: enter access code -> admin console -> accounts -> directory repair -> About/Contact/Privacy publish -> support reply.
+- Intro: video loads at https://officialsoulx.github.io/Chatting-/assets/SOULX_INTRO.mp4 and retry uses same path.
