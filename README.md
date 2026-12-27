@@ -1,2 +1,2 @@
-# -soulx-quizforge
-AI Powered Quiz Creation and Sharing Platform
+# -soulxchatting
+CHATTING WITH YOUR OWNS 😘🫣
